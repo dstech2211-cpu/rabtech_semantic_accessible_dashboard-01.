@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Accessible enterprise dashboard demonstration for the RabTech Academy internship task.">
+  <title>RabTech | Enterprise Dashboard</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="RabTech dashboard home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span><strong>RabTech</strong><small>STUDENT LEARNING DESK</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="pages/tasks.html">Tasks</a>
+        <a href="pages/users.html">Users</a>
+        <a href="pages/reports.html">Reports</a>
+      </nav>
+      <div class="profile" aria-label="Signed in as B Dhanasekaran">
+        <span class="avatar" aria-hidden="true">BD</span><span>B. DHANASEKARAN</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Dashboard sidebar">
+        <p class="sidebar-label">WORKSPACE</p>
+        <nav aria-label="Workspace navigation">
+          <a class="side-link active" href="index.html" aria-current="page">▦ <span>Dashboard</span></a>
+          <a class="side-link" href="pages/tasks.html">☷ <span>My tasks</span></a>
+          <a class="side-link" href="pages/users.html">♙ <span>Team members</span></a>
+          <a class="side-link" href="pages/reports.html">▤ <span>Reports</span></a>
+        </nav>
+        <div class="sidebar-help">
+          <strong>Need help?</strong>
+          <p>Review the guide or contact your project mentor.</p>
+          <a href="#help">Open help section</a>
+        </div>
+      </aside>
+
+      <main id="main-content" class="main-content">
+        <section class="page-heading" aria-labelledby="page-title">
+          <div><p class="eyebrow">WORKSPACE / OVERVIEW</p><h1 id="page-title">Dashboard overview</h1>
+          <p class="muted">Welcome back, Dhanasekaran. Here is your project activity.</p></div>
+          <button class="button button-primary" type="button" id="open-task-dialog">＋ Add task</button>
+        </section>
+
+        <section class="stats-grid" aria-label="Project summary">
+          <article class="stat-card"><p>Total tasks</p><strong>24</strong><span class="stat-note">Across all projects</span></article>
+          <article class="stat-card"><p>In progress</p><strong>08</strong><span class="stat-note">Currently active</span></article>
+          <article class="stat-card"><p>Completed</p><strong>13</strong><span class="stat-note">Successfully finished</span></article>
+          <article class="stat-card"><p>Pending review</p><strong>03</strong><span class="stat-note">Awaiting feedback</span></article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Recent tasks</h2><p class="muted">Latest workspace updates</p></div><a href="pages/tasks.html">View all</a></div>
+            <div class="table-wrap">
+              <table>
+                <caption class="visually-hidden">Recent project tasks and their current status</caption>
+                <thead><tr><th scope="col">Task</th><th scope="col">Owner</th><th scope="col">Due date</th><th scope="col">Status</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Semantic HTML architecture</th><td>You</td><td>20 Dec 2026</td><td><span class="status status-review">Review</span></td></tr>
+                  <tr><th scope="row">Responsive CSS tokens</th><td>You</td><td>22 Dec 2026</td><td><span class="status status-progress">In progress</span></td></tr>
+                  <tr><th scope="row">Accessible form controls</th><td>Team</td><td>24 Dec 2026</td><td><span class="status status-done">Completed</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="panel activity-panel">
+            <h2>Activity summary</h2>
+            <p class="muted">Your weekly progress</p>
+            <div class="progress-row"><span>HTML structure</span><strong>100%</strong></div><div class="progress-track" role="progressbar" aria-label="HTML structure progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span style="width:100%"></span></div>
+            <div class="progress-row"><span>Accessibility review</span><strong>75%</strong></div><div class="progress-track" role="progressbar" aria-label="Accessibility review progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75"><span style="width:75%"></span></div>
+            <div class="progress-row"><span>Documentation</span><strong>50%</strong></div><div class="progress-track" role="progressbar" aria-label="Documentation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span style="width:50%"></span></div>
+          </article>
+        </section>
+
+        <section class="panel help-panel" id="help" aria-labelledby="help-title">
+          <h2 id="help-title">Accessibility features included</h2>
+          <ul class="feature-list">
+            <li>Skip link and landmarks for keyboard and screen-reader navigation.</li>
+            <li>Visible keyboard focus, labelled controls and semantic table headings.</li>
+            <li>Accessible dialog with focus handling, Escape-to-close and validation feedback.</li>
+            <li>Responsive layout with readable contrast and reduced-motion support.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+    <footer class="site-footer"><p>© 2026 RabTech Dashboard Demo · Built for internship Task 03</p></footer>
+  </div>
+
+  <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
+    <form id="task-form" method="dialog" novalidate>
+      <div class="dialog-heading"><h2 id="dialog-title">Create a task</h2><button class="icon-button" type="button" id="close-task-dialog" aria-label="Close dialog">×</button></div>
+      <p class="muted">Fields marked with * are required.</p>
+      <label for="task-name">Task name *</label>
+      <input id="task-name" name="taskName" required minlength="3" maxlength="80" aria-describedby="task-name-error">
+      <small class="field-error" id="task-name-error"></small>
+      <label for="task-owner">Owner *</label>
+      <select id="task-owner" name="owner" required><option value="">Choose an owner</option><option value="You">You</option><option value="Team">Team</option></select>
+      <small class="field-error" id="task-owner-error"></small>
+      <div class="dialog-actions"><button class="button button-secondary" type="button" id="cancel-task-dialog">Cancel</button><button class="button button-primary" type="submit">Save task</button></div>
+      <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+</body>
+</html>
